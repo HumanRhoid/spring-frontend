@@ -1,37 +1,73 @@
-# spring-frontend
+# React + TypeScript + Vite
 
-> Spring Boot REST API와 연동하는 React + TypeScript + Vite 프론트엔드
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-## 기술 스택
+Currently, two official plugins are available:
 
-| 구분 | 기술 |
-|------|------|
-| UI | React 19 |
-| 언어 | TypeScript |
-| 빌드 | Vite |
-| API 통신 | axios |
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## 브랜치 전략
+## React Compiler
 
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+
+## Expanding the ESLint configuration
+
+If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+
+```js
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+
+      // Remove tseslint.configs.recommended and replace with this
+      tseslint.configs.recommendedTypeChecked,
+      // Alternatively, use this for stricter rules
+      tseslint.configs.strictTypeChecked,
+      // Optionally, add this for stylistic rules
+      tseslint.configs.stylisticTypeChecked,
+
+      // Other configs...
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
 ```
-main
-└── develop
-    └── feature/*
+
+You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+
+```js
+// eslint.config.js
+import reactX from 'eslint-plugin-react-x'
+import reactDom from 'eslint-plugin-react-dom'
+
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+      // Enable lint rules for React
+      reactX.configs['recommended-typescript'],
+      // Enable lint rules for React DOM
+      reactDom.configs.recommended,
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
 ```
-
-## 커밋 컨벤션
-
-| 이모지 | 타입 | 설명 |
-|--------|------|------|
-| ✨ | Feat | 새로운 기능 추가 |
-| 🐛 | Fix | 버그 수정 |
-| ♻️ | Refactor | 코드 구조 개선 |
-| 🔧 | Chore | 빌드 설정, 의존성 수정 |
-| 📝 | Docs | 문서 수정 |
-
-예: `✨ Feat: 회원가입 페이지 구현`
-
-## 백엔드 연동
-
-- 백엔드: `http://localhost:8080`
-- API 명세: `http://localhost:8080/swagger-ui/index.html`
